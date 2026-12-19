@@ -1,0 +1,15 @@
+.venv/
+.venv-qwen/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+data/
+.DS_Store
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.flac
+work/

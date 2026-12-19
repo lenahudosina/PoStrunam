@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync('index.html','utf8');
+const match=html.match(/function alignLyrics\([^\n]+/);
+assert(match,'alignLyrics not found');
+const context={};vm.createContext(context);vm.runInContext(match[0]+';this.align=alignLyrics',context);
+const steps=[0,2,4,6].map(start=>({start,duration:2,lyric:''}));
+const result={chunks:[{text:'one two three four',timestamp:[0,8]}]};
+assert(context.align(steps,result,false));
+assert.deepStrictEqual(Array.from(steps,s=>s.lyric),['one','two','three','four']);
+console.log('lyrics alignment: OK');

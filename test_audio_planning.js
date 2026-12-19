@@ -1,0 +1,14 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync('index.html','utf8');
+const match=html.match(/const strumPattern=\[[^;]+;[\s\S]*?function strumEvents\([^\n]+/);
+assert(match,'strum planning functions not found');
+const context={song:{tempo:120,beatOffset:0},cap:(v,a,b)=>Math.max(a,Math.min(b,v))};
+vm.createContext(context);vm.runInContext(match[0]+';this.events=strumEvents',context);
+const chord=(start,duration)=>({kind:'chord',start,duration});
+const first=context.events(chord(0,1.1));
+const second=context.events(chord(1.1,1.1));
+assert.deepStrictEqual(Array.from(first,e=>e.at),[0,.5,.75]);
+assert(second[0].at>.1,'the second chord must not restart the pattern at zero');
+const absolute=[...first.map(e=>e.at),...second.map(e=>1.1+e.at)];
+assert.strictEqual(new Set(absolute.map(x=>x.toFixed(6))).size,absolute.length,'boundary must not contain duplicate strokes');
+console.log('audio planning: OK');

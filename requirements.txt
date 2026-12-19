@@ -1,0 +1,12 @@
+# Python 3.11. Older torch pair chosen for Intel and Apple Silicon compatibility.
+numpy==1.26.4
+torch==2.2.2
+torchaudio==2.2.2
+librosa==0.10.2.post1
+lv-chordia==1.0.0
+demucs==4.0.1
+faster-whisper==1.1.1
+ctranslate2==4.4.0
+soundfile==0.12.1
+imageio-ffmpeg==0.6.0
+pypdf==7.4.0
