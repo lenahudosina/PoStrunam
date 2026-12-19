@@ -23,7 +23,10 @@ assert(context.events(chord(0,1))[0].dir==='↑','another song pattern changes t
 context.song.strumPattern='↓↓↑↓↓↑↓↑';
 assert.deepStrictEqual(Array.from(context.events(chord(0,2)),e=>e.dir),['↓','↓','↑','↓','↓','↑','↓','↑']);
 assert.strictEqual((context.visual(chord(0,2)).match(/<path /g)||[]).length,8);
+assert.strictEqual((context.visual(chord(0,2)).match(/<rect /g)||[]).length,9,'eight strokes have eight cards');
 context.song.strumPattern='↓-↓↑-↑↓↑';
 assert.strictEqual((context.visual(chord(0,2)).match(/<path /g)||[]).length,6);
+assert.strictEqual((context.visual(chord(0,2)).match(/<rect /g)||[]).length,7,'six strokes have six cards');
+assert(!context.visual(chord(0,2)).includes('<circle'),'rests must not look like strokes');
 assert(!html.includes('8 долей: ↓ вниз, ↑ вверх, - пауза'),'bottom helper text must be absent');
 console.log('audio planning: OK');
