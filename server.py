@@ -487,6 +487,8 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         if path=='/':
             body=(ROOT/'index.html').read_bytes(); self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(body))); self.send_header('Cache-Control','no-store'); self.end_headers(); self.wfile.write(body); return
+        if path=='/favicon.svg':
+            body=(ROOT/'favicon.svg').read_bytes(); self.send_response(200); self.send_header('Content-Type','image/svg+xml'); self.send_header('Content-Length',str(len(body))); self.send_header('Cache-Control','public, max-age=86400'); self.end_headers(); self.wfile.write(body); return
         if path=='/api/health': return self.reply({'ok':True})
         if path.startswith('/api/jobs/'):
             j=path.rsplit('/',1)[-1]
